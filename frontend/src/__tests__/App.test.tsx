@@ -100,6 +100,19 @@ describe('App smoke test', () => {
           json: async () => mockLocations,
         } as Response)
       }
+      if (urlStr.includes('/api/v1/air-quality')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            us_aqi: 45,
+            category: 'Good',
+            advice: 'Air quality is satisfactory.',
+            pollutants: { pm2_5: 11.2, pm10: 22.1, ozone: 40.5, nitrogen_dioxide: 12.0, sulphur_dioxide: 4.0, carbon_monoxide: 150.0 },
+            attribution: 'Air Quality by Open-Meteo',
+          }),
+        } as Response)
+      }
       if (urlStr.includes('/api/v1/explore/nearby')) {
         return Promise.resolve({
           ok: true,
@@ -119,7 +132,8 @@ describe('App smoke test', () => {
     render(<App />)
 
     await waitFor(() => {
-      expect(screen.getByText(/atmos/i)).toBeDefined()
+      const brandElements = screen.getAllByText(/atmos/i)
+      expect(brandElements.length).toBeGreaterThan(0)
     })
 
     const searchInput = screen.getByPlaceholderText(/search/i)

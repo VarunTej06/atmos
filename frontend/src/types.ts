@@ -17,6 +17,12 @@ export type CurrentWeather = {
   weather_code: number
   wind_speed: number
   wind_direction: number
+  wind_gusts?: number
+  surface_pressure?: number
+  cloud_cover?: number
+  dew_point?: number
+  uv_index?: number
+  visibility_km?: number
 }
 
 export type HourlyForecast = {
@@ -24,6 +30,9 @@ export type HourlyForecast = {
   temperature: number
   precipitation_probability: number
   weather_code: number
+  wind_speed?: number
+  relative_humidity?: number
+  surface_pressure?: number
 }
 
 export type DailyForecast = {
@@ -35,6 +44,9 @@ export type DailyForecast = {
   sunrise: string
   sunset: string
   wind_speed_max: number
+  uv_index_max?: number
+  precipitation_sum?: number
+  wind_gusts_max?: number
 }
 
 export type WeatherResponse = {
@@ -42,5 +54,22 @@ export type WeatherResponse = {
   current: CurrentWeather
   hourly: HourlyForecast[]
   daily: DailyForecast[]
+  attribution: string
+}
+
+export type AirQualityPollutants = {
+  pm2_5: number
+  pm10: number
+  carbon_monoxide: number
+  nitrogen_dioxide: number
+  sulphur_dioxide: number
+  ozone: number
+}
+
+export type AirQualityResponse = {
+  us_aqi: number
+  category: string
+  advice: string
+  pollutants: AirQualityPollutants
   attribution: string
 }

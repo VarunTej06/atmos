@@ -1,4 +1,4 @@
-import type { LocationResult, WeatherResponse } from './types'
+import type { AirQualityResponse, LocationResult, WeatherResponse } from './types'
 
 const WEATHER_API = import.meta.env.VITE_WEATHER_API_URL ?? 'http://localhost:8001'
 
@@ -24,6 +24,15 @@ export async function getWeather(latitude: number, longitude: number, name: stri
   })
   const response = await fetch(`${WEATHER_API}/api/v1/weather?${params.toString()}`)
   return readJson<WeatherResponse>(response)
+}
+
+export async function getAirQuality(latitude: number, longitude: number): Promise<AirQualityResponse> {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+  })
+  const response = await fetch(`${WEATHER_API}/api/v1/air-quality?${params.toString()}`)
+  return readJson<AirQualityResponse>(response)
 }
 
 export type ExplorePlace = { id: string; name: string; category: string; latitude: number; longitude: number; distance_km: number; reason: string; map_url: string }
